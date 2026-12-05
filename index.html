@@ -52,6 +52,9 @@ h2{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 6px;font-weight:80
 .p{font-variant-numeric:tabular-nums;font-weight:600}
 .p.t{color:var(--ink);font-weight:500}
 .box .cols{padding:0 0 4px}
+.box.wi{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;padding:10px 14px 10px 10px}
+.pi{width:112px;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:12px;background:#05070c}
+@media(max-width:600px){.box.wi{grid-template-columns:88px minmax(0,1fr);gap:10px}.pi{width:88px}}
 .list .row{padding:11px 0}
 .cwrap{position:relative}
 .cock{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:4px 2px 8px}
@@ -95,7 +98,7 @@ footer{text-align:center;color:#6f84a3;font-size:13px;padding:24px 16px 40px;bor
 </header>
 <nav>
   <div class="tabs" id="tabs"></div>
-  <div class="find"><input id="q" type="search" placeholder="Buscar: aguardiente, Corona, mojito…" aria-label="Buscar en el menú"></div>
+  <div class="find"><input id="q" type="search" placeholder="Buscar: aguardiente, Corona, margarita…" aria-label="Buscar en el menú"></div>
 </nav>
 <main id="menu"></main>
 <p class="empty" id="empty">No encontramos nada con esa búsqueda.</p>
@@ -112,34 +115,40 @@ const COCTELES = [
   {n:'Obligao', d:'Aguardiente, sirope de tamarindo, limón y soda. Borde michelado con Tajín y chamoy.', p:12000, img:'img/obligao.jpg'},
   {n:'Ice Lagoon', d:'Vodka, curazao azul, limón y gaseosa lima-limón. Vaso michelado azul.', p:22000, img:'img/icelagoon.jpg', pos:'50% 50%'},
   {n:'Sunset', d:'Cóctel tropical de la casa con piña y cerezas.', p:22000, img:'img/sunset.jpg'},
-  {n:'Mojito', d:'El clásico refrescante.', p:null}
 ];
 
 const LICORES = [
-  {n:'Aguardiente Antioqueño Azul', s:[['Media',40000],['Botella',65000],['Litro',80000]]},
-  {n:'Aguardiente Antioqueño Rojo', s:[['Media',40000],['Botella',65000],['Litro',80000]]},
-  {n:'Aguardiente Antioqueño Verde', s:[['Media',38000],['Botella',63000],['Litro',78000]]},
-  {n:'Aguardiente Real Amarillo', s:[['Botella',65000]]},
-  {n:'Manzanares', s:[['Media',40000],['Botella',68000],['Litro',90000]]},
-  {n:'Ron Esencial', s:[['Media',40000],['Botella',68000],['Litro',85000]]},
-  {n:'Ron Tradicional', s:[['Media',45000],['Botella',80000],['Litro',90000]]},
-  {n:'Ron Carta de Oro', s:[['Media',85000],['Botella',130000]]},
-  {n:'Smirnoff Lulo', s:[['Media',40000],['Botella',70000],['Litro',70000]]},
-  {n:'Smirnoff Tamarindo', s:[['Media',40000],['Botella',70000]]},
-  {n:"Buchanan's 12 años", s:[['Media',125000],['Botella',210000]]},
-  {n:'Old Parr', s:[['Media 500 ml',115000],['Botella 750 ml',195000]]},
-  {n:'Chivas Regal', s:[['Botella',180000]]},
-  {n:'Jägermeister', s:[['Media',120000],['Botella',160000]]},
-  {n:'Vino Gato Negro', s:[['Botella',45000]]}
+  {n:'Aguardiente Antioqueño Azul', i:'ag-azul', s:[['Media',40000],['Botella',65000],['Litro',80000]]},
+  {n:'Aguardiente Antioqueño Rojo', i:'ag-rojo', s:[['Media',40000],['Botella',65000],['Litro',80000]]},
+  {n:'Aguardiente Antioqueño Verde', i:'ag-verde', s:[['Media',38000],['Botella',63000],['Litro',78000]]},
+  {n:'Aguardiente Real Amarillo', i:'real-amarillo', s:[['Botella',65000]]},
+  {n:'Manzanares', i:'manzanares', s:[['Media',40000],['Botella',68000],['Litro',90000]]},
+  {n:'Ron Esencial', i:'ron-esencial', s:[['Media',40000],['Botella',68000],['Litro',85000]]},
+  {n:'Ron Tradicional', i:'ron-tradicional', s:[['Media',45000],['Botella',80000],['Litro',90000]]},
+  {n:'Ron Carta de Oro', i:'ron-carta-oro', s:[['Media',85000],['Botella',130000]]},
+  {n:'Smirnoff Lulo', i:'smirnoff-lulo', s:[['Media',40000],['Botella',70000],['Litro',70000]]},
+  {n:'Smirnoff Tamarindo', i:'smirnoff-tamarindo', s:[['Media',40000],['Botella',70000]]},
+  {n:"Buchanan's 12 años", i:'buchanans', s:[['Media',125000],['Botella',210000]]},
+  {n:'Old Parr', i:'old-parr', s:[['Media 500 ml',115000],['Botella 750 ml',195000]]},
+  {n:'Chivas Regal', i:'chivas', s:[['Botella',180000]]},
+  {n:'Jägermeister', i:'jager', s:[['Media',120000],['Botella',160000]]},
+  {n:'Vino Gato Negro', i:'gato-negro', s:[['Botella',45000]]}
 ];
 
 const CERVEZAS = [
-  {n:'Águila Negra', s:[['Lata',4000],['Pequeña',5000],['Latón',6000],['Grande',8000]]},
-  {n:'Águila Light', s:[['Pequeña',5000],['Latón',6000],['Grande',8000]]},
-  {n:'Pilsen', s:[['Pequeña',5000],['Latón',6000],['Grande',8000]]},
-  {n:'Club Colombia Dorada', s:[['Pequeña',5500],['Latón',6000]]},
-  {n:'Otras cervezas', s:[['Costeñita',3500],['Sol',4000],['Michelob',5500],['Poker latón',6000],['Corona',7000],['Corona Cero',7000],['Stella Artois',8000],['BBC Rosé',8000]]},
-  {n:'3 Cordilleras', s:[['Verde-Negra',7000],['Rosada',7000],['Roja',7000]]}
+  {n:'Águila Negra', i:'aguila-negra', s:[['Lata',4000],['Pequeña',5000],['Latón',6000],['Grande',8000]]},
+  {n:'Águila Light', i:'aguila-light', s:[['Pequeña',5000],['Latón',6000],['Grande',8000]]},
+  {n:'Pilsen', i:'pilsen', s:[['Pequeña',5000],['Latón',6000],['Grande',8000]]},
+  {n:'Club Colombia Dorada', i:'club-dorada', s:[['Pequeña',5500],['Latón',6000]]},
+  {n:'Costeñita', i:'costenita', s:[['Botella',3500]]},
+  {n:'Sol', i:'sol', s:[['Botella',4000]]},
+  {n:'Michelob Ultra', i:'michelob', s:[['Botella',5500]]},
+  {n:'Poker', i:'poker', s:[['Latón',6000]]},
+  {n:'Corona Extra', i:'corona', s:[['Botella',7000]]},
+  {n:'Corona Cero', i:'corona-cero', s:[['Botella',7000]]},
+  {n:'Stella Artois', i:'stella', s:[['Botella',8000]]},
+  {n:'BBC Rosé', i:'bbc-rose', s:[['Botella',8000]]},
+  {n:'3 Cordilleras', i:'tres-cordilleras', s:[['Verde-Negra',7000],['Rosada',7000],['Roja',7000]]}
 ];
 
 const LISTOS = [
@@ -169,7 +178,7 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const head2 = '<div class="cols"><span>En el local</span><span>Para llevar</span></div>';
 const head1 = '<div class="cols"><span>Precio</span></div>';
 const row = (n,v,sm,two) => `<div class="row" data-k="${esc((n+' '+(sm||'')).toLowerCase())}"><span class="n">${esc(n)}${sm?`<small>${esc(sm)}</small>`:''}</span><span class="p l">${cop(v)}</span>${two?`<span class="p t">${cop(llevar(v))}</span>`:''}</div>`;
-const boxes = (arr,two) => `<div class="grid">${arr.map(g=>`<div class="box" data-k="${esc(g.n.toLowerCase())}"><h3>${esc(g.n)}</h3>${two?head2:head1}${g.s.map(([t,v])=>row(t,v,'',two)).join('')}</div>`).join('')}</div>`;
+const boxes = (arr,two) => `<div class="grid">${arr.map(g=>`<div class="box${g.i?' wi':''}" data-k="${esc(g.n.toLowerCase())}">${g.i?`<img class="pi" src="img/productos/${g.i}.jpg" alt="${esc(g.n)}" loading="lazy" width="480" height="600">`:''}<div class="bi"><h3>${esc(g.n)}</h3>${two?head2:head1}${g.s.map(([t,v])=>row(t,v,'',two)).join('')}</div></div>`).join('')}</div>`;
 const list = (arr) => `<div class="box list">${head1}${arr.map(([n,v,sm])=>row(n,v,sm)).join('')}</div>`;
 const glass = '<svg viewBox="0 0 64 80" fill="none" stroke="#45e0ff" stroke-width="2.5" stroke-linejoin="round"><path d="M10 8h44l-6 64H16z"/><path d="M13 28h38"/><circle cx="50" cy="12" r="8"/></svg>';
 
