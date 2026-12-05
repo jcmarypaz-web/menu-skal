@@ -16,8 +16,8 @@
 :root{color-scheme:dark;--bg:#05070c;--card:#0b111c;--line:#18253a;--ink:#eef5ff;--soft:#9fb2cc;--blue:#2fa8ff;--cyan:#45e0ff;--amber:#ffb020}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:hidden;width:100%;overscroll-behavior-x:none}
-html{overflow-x:hidden;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;width:100%;overscroll-behavior-x:none}
+html{overflow-x:clip;max-width:100%}
 img{display:block;max-width:100%}
 .hero{position:relative;display:grid;place-items:center;padding:0 16px;background:radial-gradient(ellipse at 50% 45%,#0a1a33 0%,var(--bg) 70%)}
 .hero .logo{width:min(900px,100%);aspect-ratio:16/9;object-fit:cover;-webkit-mask:radial-gradient(ellipse at 50% 50%,#000 55%,transparent 75%);mask:radial-gradient(ellipse at 50% 50%,#000 55%,transparent 75%)}
