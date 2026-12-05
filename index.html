@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menú Skål Sport Bar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: noche de bar deportivo, eléctrica y directa, fácil de leer en el celular con poca luz.
+   IDEA: la carta iluminada detrás de la barra: letrero de neón azul sobre fondo negro agrietado.
+   PICTURE: el logo de Skål con sus grietas de luz arriba; fotos reales de los cócteles.
+   COLOUR and TYPE: negro #05070c, azul eléctrico #2fa8ff, cian #45e0ff, acento ámbar #ffb020 de las recetas; Outfit.
+   LAYOUT: logo, pestañas fijas por categoría, buscador, listas con dos columnas de precio (local / para llevar). */
+:root{color-scheme:dark;--bg:#05070c;--card:#0b111c;--line:#18253a;--ink:#eef5ff;--soft:#9fb2cc;--blue:#2fa8ff;--cyan:#45e0ff;--amber:#ffb020}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:hidden;width:100%;overscroll-behavior-x:none}
+html{overflow-x:hidden;max-width:100%}
+img{display:block;max-width:100%}
+.hero{position:relative;display:grid;place-items:center;padding:0 16px;background:radial-gradient(ellipse at 50% 45%,#0a1a33 0%,var(--bg) 70%)}
+.hero .logo{width:min(900px,100%);aspect-ratio:16/9;object-fit:cover;-webkit-mask:radial-gradient(ellipse at 50% 50%,#000 55%,transparent 75%);mask:radial-gradient(ellipse at 50% 50%,#000 55%,transparent 75%)}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:-6px 0 26px}
+.cta a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);border:1px solid #23446e;background:#08101d}
+.cta a:first-child{background:var(--cyan);color:#001018;border-color:var(--cyan);box-shadow:0 0 18px rgba(69,224,255,.4)}
+.cta a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+footer .cta{margin:0 0 14px}
+nav{position:sticky;top:0;z-index:5;background:rgba(5,7,12,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px max(4vw,14px);scrollbar-width:none;max-width:1100px;margin:auto}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;color:var(--soft);text-decoration:none;font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tabs a.on{color:#001018;background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 18px rgba(69,224,255,.45)}
+.tabs a:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.find{max-width:1100px;margin:auto;padding:0 max(4vw,14px) 12px}
+.find input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:44px}
+.find input::placeholder{color:#6f84a3}
+main{max-width:1100px;margin:auto;padding:8px max(4vw,14px) 40px}
+section{padding-top:36px}
+h2{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;letter-spacing:-.01em;text-shadow:0 0 22px rgba(47,168,255,.55)}
+.sub{color:var(--soft);margin:0 0 18px;font-size:15px}
+.cols{display:flex;justify-content:flex-end;gap:0;font-size:13px;color:var(--soft);padding:0 16px 6px;font-weight:600}
+.cols span,.p{width:108px;text-align:right;white-space:nowrap}
+.cols span:first-child,.p.l{color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.box h3{margin:0 0 6px;font-size:19px;line-height:1.2;font-weight:700}
+.row{display:flex;align-items:baseline;gap:0;padding:8px 0;border-top:1px solid var(--line)}
+.box h3+.row{border-top:0}
+.row .n{flex:1;padding-right:8px}
+.row .n small{display:block;color:var(--soft);font-size:13px}
+.p{font-variant-numeric:tabular-nums;font-weight:600}
+.p.t{color:var(--ink);font-weight:500}
+.box .cols{padding:0 0 4px}
+.list .row{padding:11px 0}
+.cwrap{position:relative}
+.cock{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:4px 2px 8px}
+.cock::-webkit-scrollbar{display:none}
+.cock>.ck{flex:0 0 min(78%,300px);scroll-snap-align:center}
+.nav2{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.nav2 button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:20px;cursor:pointer}
+.nav2 button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.ck{display:flex;flex-direction:column;text-align:center}
+.show{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 18px;scrollbar-width:none}
+.show::-webkit-scrollbar{display:none}
+.show>*{flex:1 0 min(72vw,260px);scroll-snap-align:center;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#060b14}
+.show video,.show img{width:100%;height:100%;object-fit:cover}
+.banner{border-radius:18px;overflow:hidden;border:1px solid var(--line);margin:0 0 18px;aspect-ratio:16/9}
+.banner img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.ph{aspect-ratio:3/4;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(circle at 50% 60%,#123056,var(--bg) 75%)}
+.ph .bl{position:absolute;inset:-10%;width:120%;height:120%;filter:blur(22px) brightness(.55);transform:scale(1.05)}
+.ph::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 40px 26px var(--bg);border-radius:22px}
+.ph img.fg{position:relative;width:100%;height:100%;object-fit:cover;object-position:50% 58%;-webkit-mask:radial-gradient(ellipse 62% 66% at 50% 52%,#000 55%,transparent 100%);mask:radial-gradient(ellipse 62% 66% at 50% 52%,#000 55%,transparent 100%)}
+.ph svg{width:38%;opacity:.55}
+.ph em{position:absolute;bottom:10px;font-style:normal;font-size:13px;color:var(--soft)}
+.ck div.b{padding:10px 6px 4px;align-items:center;display:flex;flex-direction:column;gap:6px;flex:1}
+.ck h3{margin:0;font-size:22px;font-weight:700}
+.ck p{margin:0;color:var(--soft);font-size:15px}
+.ck .pr{margin-top:auto;padding-top:4px;font-size:22px;font-weight:800;color:var(--amber)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.note{margin:28px 0 0;padding:14px 16px;border:1px solid #23446e;border-radius:14px;color:var(--soft);font-size:14px;background:#08101d}
+.note b{color:var(--ink)}
+.empty{display:none;color:var(--soft);padding:30px 0;text-align:center}
+footer{text-align:center;color:#6f84a3;font-size:13px;padding:24px 16px 40px;border-top:1px solid var(--line)}
+.hide{display:none!important}
+@media(max-width:600px){.cols span,.p{width:84px}.row .n{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <video class="logo" src="vid/logo.mp4" poster="img/poster-logo.jpg" autoplay muted loop playsinline aria-label="Logo de Skål Sport Bar"></video>
+  <div class="cta"><a href="https://www.google.com/maps?q=6.3409805,-75.5715471" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Ubicación</span></a><a href="https://www.instagram.com/skalbar_" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>@skalbar_</span></a></div>
+</header>
+<nav>
+  <div class="tabs" id="tabs"></div>
+  <div class="find"><input id="q" type="search" placeholder="Buscar: aguardiente, Corona, mojito…" aria-label="Buscar en el menú"></div>
+</nav>
+<main id="menu"></main>
+<p class="empty" id="empty">No encontramos nada con esa búsqueda.</p>
+<footer><div class="cta"><a href="https://www.google.com/maps?q=6.3409805,-75.5715471" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Ubicación</span></a><a href="https://www.instagram.com/skalbar_" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>@skalbar_</span></a></div>Skål Sport Bar · Precios en pesos colombianos (COP) · Sujetos a disponibilidad<br>El consumo de alcohol es solo para mayores de edad. El exceso de alcohol es perjudicial para la salud.</footer>
+<script>
+{
+// Precio en el local; los licores muestran también el precio para llevar (local ÷ 1,10, redondeado a la centena).
+const SERVICIO = 0.10;
+const llevar = v => Math.round(v / (1 + SERVICIO) / 100) * 100;
+const cop = v => '$' + v.toLocaleString('es-CO');
+
+const COCTELES = [
+  {n:'Margarita Skål', d:'Margarita mix y vodka, borde escarchado con sal y limón.', p:12000, img:'img/margarita.jpg'},
+  {n:'Obligao', d:'Aguardiente, sirope de tamarindo, limón y soda. Borde michelado con Tajín y chamoy.', p:12000, img:'img/obligao.jpg'},
+  {n:'Ice Lagoon', d:'Vodka, curazao azul, limón y gaseosa lima-limón. Vaso michelado azul.', p:22000, img:'img/icelagoon.jpg', pos:'50% 50%'},
+  {n:'Sunset', d:'Cóctel tropical de la casa con piña y cerezas.', p:22000, img:'img/sunset.jpg'},
+  {n:'Mojito', d:'El clásico refrescante.', p:null}
+];
+
+const LICORES = [
+  {n:'Aguardiente Antioqueño Azul', s:[['Media',40000],['Botella',65000],['Litro',80000]]},
+  {n:'Aguardiente Antioqueño Rojo', s:[['Media',40000],['Botella',65000],['Litro',80000]]},
+  {n:'Aguardiente Antioqueño Verde', s:[['Media',38000],['Botella',63000],['Litro',78000]]},
+  {n:'Aguardiente Real Amarillo', s:[['Botella',65000]]},
+  {n:'Manzanares', s:[['Media',40000],['Botella',68000],['Litro',90000]]},
+  {n:'Ron Esencial', s:[['Media',40000],['Botella',68000],['Litro',85000]]},
+  {n:'Ron Tradicional', s:[['Media',45000],['Botella',80000],['Litro',90000]]},
+  {n:'Ron Carta de Oro', s:[['Media',85000],['Botella',130000]]},
+  {n:'Smirnoff Lulo', s:[['Media',40000],['Botella',70000],['Litro',70000]]},
+  {n:'Smirnoff Tamarindo', s:[['Media',40000],['Botella',70000]]},
+  {n:"Buchanan's 12 años", s:[['Media',125000],['Botella',210000]]},
+  {n:'Old Parr', s:[['Media 500 ml',115000],['Botella 750 ml',195000]]},
+  {n:'Chivas Regal', s:[['Botella',180000]]},
+  {n:'Jägermeister', s:[['Media',120000],['Botella',160000]]},
+  {n:'Vino Gato Negro', s:[['Botella',45000]]}
+];
+
+const CERVEZAS = [
+  {n:'Águila Negra', s:[['Lata',4000],['Pequeña',5000],['Latón',6000],['Grande',8000]]},
+  {n:'Águila Light', s:[['Pequeña',5000],['Latón',6000],['Grande',8000]]},
+  {n:'Pilsen', s:[['Pequeña',5000],['Latón',6000],['Grande',8000]]},
+  {n:'Club Colombia Dorada', s:[['Pequeña',5500],['Latón',6000]]},
+  {n:'Otras cervezas', s:[['Costeñita',3500],['Sol',4000],['Michelob',5500],['Poker latón',6000],['Corona',7000],['Corona Cero',7000],['Stella Artois',8000],['BBC Rosé',8000]]},
+  {n:'3 Cordilleras', s:[['Verde-Negra',7000],['Rosada',7000],['Roja',7000]]}
+];
+
+const LISTOS = [
+  ['Cuate fresa, limón o mango',7000],['Reeds Citrus o Rosé',6000],['Smirnoff Ice Original',10000],
+  ['Smirnoff Ice Manzana Verde 275 ml',10000],['Smirnoff Ice Rojo 275 ml',10000],['Spicy Tamarindo latón',13000],['Four Loko',18000]
+];
+
+const GRANIZADOS = {
+  con:['Coco loco','Crema de whisky','Jäger','Four Loko','Smirnoff','Bombón Boom','Tussi'],
+  sin:['Bon Bon Bum','Maracuyá','Red Bull'],
+  precios:[['Con licor · pequeño',8000],['Con licor · grande',16000],['Sin licor · pequeño',7000]]
+};
+const SODAS = ['Mora azul','Tamarindo','Manzana verde','Maracuyá','Mango biche','Frutos rojos','Fresa'];
+
+const BEBIDAS = [
+  ['Agua botella 600 ml',2500],['Vive 100 · 240 ml',3000],['Pony Malta',3500],['Coca-Cola 400 ml',4000],['Soda Bretaña 330 ml',4000],
+  ['Colombiana Cola y Pola 330 ml',4000],['Hit 500 ml',4000],['Mr Tea',4000],['Gatorade',4000],['Amper 473 ml',4000],['Vive 100 · 380 ml',4000],
+  ['Bretaña 1,5 L',6000],['Red Bull',10000],['Electrolit',10000]
+];
+const ADICIONALES = [['Michelar tu bebida',2000],['Michelar con Tajín y chamoy',3000]];
+const SNACKS = [
+  ['Halls (unidad)',300],['Bon Bon Bum',800],['Trident x3',1500],['Halls barra',3000],
+  ['De Todito pequeño',4000,'Rojo, azul, verde o amarillo'],['De Todito grande',10000,'Rojo, azul, verde o amarillo']
+];
+
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const head2 = '<div class="cols"><span>En el local</span><span>Para llevar</span></div>';
+const head1 = '<div class="cols"><span>Precio</span></div>';
+const row = (n,v,sm,two) => `<div class="row" data-k="${esc((n+' '+(sm||'')).toLowerCase())}"><span class="n">${esc(n)}${sm?`<small>${esc(sm)}</small>`:''}</span><span class="p l">${cop(v)}</span>${two?`<span class="p t">${cop(llevar(v))}</span>`:''}</div>`;
+const boxes = (arr,two) => `<div class="grid">${arr.map(g=>`<div class="box" data-k="${esc(g.n.toLowerCase())}"><h3>${esc(g.n)}</h3>${two?head2:head1}${g.s.map(([t,v])=>row(t,v,'',two)).join('')}</div>`).join('')}</div>`;
+const list = (arr) => `<div class="box list">${head1}${arr.map(([n,v,sm])=>row(n,v,sm)).join('')}</div>`;
+const glass = '<svg viewBox="0 0 64 80" fill="none" stroke="#45e0ff" stroke-width="2.5" stroke-linejoin="round"><path d="M10 8h44l-6 64H16z"/><path d="M13 28h38"/><circle cx="50" cy="12" r="8"/></svg>';
+
+const S = [
+  {id:'cocteles', t:'Cócteles', sub:'Cócteles de autor preparados en la barra.', html:`<div class="show"><video src="vid/servido-1.mp4" poster="img/poster-servido-1.jpg" autoplay muted loop playsinline aria-label="Preparando un cóctel"></video><img src="img/cocteles-autor.jpg" alt="Cócteles de autor Skål"><video src="vid/servido-2.mp4" poster="img/poster-servido-2.jpg" autoplay muted loop playsinline aria-label="Sirviendo un cóctel"></video></div><div class="cwrap"><div class="cock" id="cock" tabindex="0" aria-label="Cócteles, desliza de lado a lado">${COCTELES.map(c=>`<article class="ck" data-k="${esc((c.n+' '+c.d).toLowerCase())}"><div class="ph">${c.img?`<img class="bl" src="${c.img}" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="${c.img}" alt="${esc(c.n)}" loading="lazy"${c.pos?` style="object-position:${c.pos}"`:''}>`:glass+'<em>Foto próximamente</em>'}</div><div class="b"><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p><span class="pr">${c.p?cop(c.p):'Pregunta en la barra'}</span></div></article>`).join('')}</div><div class="nav2"><button type="button" id="cprev" aria-label="Cóctel anterior">‹</button><button type="button" id="cnext" aria-label="Siguiente cóctel">›</button></div></div>`},
+  {id:'licores', t:'Licores', sub:'Media, botella y litro.', html:boxes(LICORES,true)},
+  {id:'cervezas', t:'Cervezas', sub:'Bien frías.', html:`<div class="banner"><img src="img/cervezas.jpg" alt="Brindis con cerveza viendo el partido en Skål" loading="lazy"></div>`+boxes(CERVEZAS)},
+  {id:'listos', t:'Listos para tomar', sub:'Mezclas y bebidas con alcohol en lata o botella.', html:list(LISTOS)},
+  {id:'granizados', t:'Granizados y sodas', sub:'Granizados con o sin licor y sodas saborizadas con bolitas explosivas.', html:`<div class="grid">
+    <div class="box" data-k="granizado con licor ${GRANIZADOS.con.join(' ').toLowerCase()}"><h3>Granizados con licor</h3><div class="chips">${GRANIZADOS.con.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
+    <div class="box" data-k="granizado sin licor ${GRANIZADOS.sin.join(' ').toLowerCase()}"><h3>Granizados sin licor</h3><div class="chips">${GRANIZADOS.sin.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
+    <div class="box" data-k="granizado precio pequeño grande"><h3>Precios granizados</h3>${head1}${GRANIZADOS.precios.map(([t,v])=>row(t,v)).join('')}</div>
+    <div class="box" data-k="soda sodas saborizada ${SODAS.join(' ').toLowerCase()}"><h3>Sodas saborizadas</h3><p class="sub" style="margin:0 0 8px">Vaso michelado, sirope, limón, soda y bolitas explosivas.</p><div class="chips">${SODAS.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
+  </div>`},
+  {id:'bebidas', t:'Bebidas', sub:'Gaseosas, aguas, hidratantes y energizantes.', html:list(BEBIDAS)+`<h3 style="margin:22px 0 10px;font-size:19px">Adicionales</h3>`+list(ADICIONALES)},
+  {id:'snacks', t:'Snacks y dulces', sub:'Para acompañar el partido.', html:list(SNACKS)}
+];
+
+const menu = document.getElementById('menu');
+menu.innerHTML = S.map(s=>`<section id="${s.id}"><h2>${esc(s.t)}</h2><p class="sub">${esc(s.sub)}</p>${s.html}</section>`).join('');
+const tabs = document.getElementById('tabs');
+tabs.innerHTML = S.map(s=>`<a href="#${s.id}" data-id="${s.id}">${esc(s.t)}</a>`).join('');
+
+const links=[...tabs.querySelectorAll('a')];
+const ck=document.getElementById('cock');
+const step=d=>{const c=ck.querySelector('.ck:not(.hide)');const w=c?c.offsetWidth+14:300;ck.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('cprev').addEventListener('click',()=>step(-1));
+document.getElementById('cnext').addEventListener('click',()=>step(1));
+ck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+const mark=id=>links.forEach(a=>{const on=a.dataset.id===id;a.classList.toggle('on',on);if(on)tabs.scrollTo({left:a.offsetLeft-(tabs.clientWidth-a.offsetWidth)/2,behavior:'smooth'})});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)mark(e.target.id)})},{rootMargin:'-130px 0px -60% 0px'});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+mark(S[0].id);
+
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{
+  const v=norm(q.value.trim());let any=false;
+  document.querySelectorAll('section').forEach(sec=>{
+    let shown=0;
+    sec.querySelectorAll('[data-k]').forEach(el=>{
+      if(el.classList.contains('row')&&el.closest('.box[data-k]'))return;
+      const box=el.matches('.box[data-k]');
+      let hit=!v||norm(el.dataset.k).includes(v)||norm(sec.querySelector('h2').textContent).includes(v);
+      if(box){const rows=[...el.querySelectorAll('.row')];const sub=rows.some(r=>norm(r.dataset.k).includes(v));hit=hit||sub;}
+      el.classList.toggle('hide',!hit);if(hit)shown++;
+    });
+    sec.classList.toggle('hide',!shown);if(shown)any=true;
+  });
+  document.getElementById('empty').style.display=any?'none':'block';
+});
+}
+</script>
+</body>
+</html>
