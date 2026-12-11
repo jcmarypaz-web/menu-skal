@@ -12,7 +12,7 @@
    IDEA: la carta iluminada detrás de la barra: letrero de neón azul sobre fondo negro agrietado.
    PICTURE: el logo de Skål con sus grietas de luz arriba; fotos reales de los cócteles.
    COLOUR and TYPE: negro #05070c, azul eléctrico #2fa8ff, cian #45e0ff, acento ámbar #ffb020 de las recetas; Outfit.
-   LAYOUT: logo, pestañas fijas por categoría, buscador, listas con dos columnas de precio (local / para llevar). */
+   LAYOUT: logo, pestañas fijas por categoría, buscador, listas con una columna de precio. */
 :root{color-scheme:dark;--bg:#05070c;--card:#0b111c;--line:#18253a;--ink:#eef5ff;--soft:#9fb2cc;--blue:#2fa8ff;--cyan:#45e0ff;--amber:#ffb020}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px;scroll-behavior:smooth}
@@ -58,6 +58,10 @@ h2{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 6px;font-weight:80
 .pi{width:112px;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:12px;background:#05070c}
 @media(max-width:600px){.box.wi{grid-template-columns:88px minmax(0,1fr);gap:10px}.pi{width:88px}}
 .list .row{padding:11px 0}
+.gifts{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:4px 2px 8px}
+.gifts::-webkit-scrollbar{display:none}
+.gf{margin:0;flex:0 0 min(70%,280px);scroll-snap-align:center;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 24px rgba(47,168,255,.18)}
+.gf img{width:100%;height:auto;display:block}
 .cwrap{position:relative}
 .cock{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:4px 2px 8px}
 .cock::-webkit-scrollbar{display:none}
@@ -107,10 +111,9 @@ footer{text-align:center;color:#6f84a3;font-size:13px;padding:24px 16px 40px;bor
 <footer><div class="cta"><a href="https://www.google.com/maps?q=6.3409805,-75.5715471" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Ubicación</span></a><a href="https://www.instagram.com/skalbar_" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>@skalbar_</span></a></div><p class="dir">Carrera 66DD #56A-32, Azaleas, Bello</p>Skål Sport Bar · Precios en pesos colombianos (COP) · Sujetos a disponibilidad<br>El consumo de alcohol es solo para mayores de edad. El exceso de alcohol es perjudicial para la salud.</footer>
 <script>
 {
-// Precio en el local; los licores muestran también el precio para llevar (local ÷ 1,10, redondeado a la centena).
-const SERVICIO = 0.10;
-const llevar = v => Math.round(v / (1 + SERVICIO) / 100) * 100;
-const cop = v => '$' + v.toLocaleString('es-CO');
+// Precios en pesos colombianos. null = Consultar.
+
+const cop = v => v==null ? 'Consultar' : '$' + v.toLocaleString('es-CO');
 
 const COCTELES = [
   {n:'Margarita Skål', d:'Margarita mix y vodka, borde escarchado con sal y limón.', p:12000, img:'img/margarita.jpg'},
@@ -120,42 +123,46 @@ const COCTELES = [
 ];
 
 const LICORES = [
-  {n:'Aguardiente Antioqueño Azul', i:'ag-azul', s:[['Media',40000],['Botella',65000],['Litro',80000]]},
-  {n:'Aguardiente Antioqueño Rojo', i:'ag-rojo', s:[['Media',40000],['Botella',65000],['Litro',80000]]},
-  {n:'Aguardiente Antioqueño Verde', i:'ag-verde', s:[['Media',38000],['Botella',63000],['Litro',78000]]},
-  {n:'Aguardiente Real Amarillo', i:'real-amarillo', s:[['Botella',65000]]},
-  {n:'Manzanares', i:'manzanares', s:[['Media',40000],['Botella',68000],['Litro',90000]]},
-  {n:'Ron Esencial', i:'ron-esencial', s:[['Media',40000],['Botella',68000],['Litro',85000]]},
-  {n:'Ron Tradicional', i:'ron-tradicional', s:[['Media',45000],['Botella',80000],['Litro',90000]]},
+  {n:'Aguardiente Antioqueño Azul', i:'ag-azul', s:[['Media',40000],['Botella',65000],['Litro',85000]]},
+  {n:'Aguardiente Antioqueño Rojo', i:'ag-rojo', s:[['Media',40000],['Botella',65000],['Litro',85000]]},
+  {n:'Aguardiente Antioqueño Verde', i:'ag-verde', s:[['Media',38000],['Botella',63000],['Litro',82000]]},
+  {n:'Manzanares', i:'manzanares', s:[['Media',40000],['Botella',65000],['Litro',85000]]},
+  {n:'Ron Esencial', i:'ron-esencial', s:[['Media',40000],['Botella',65000],['Litro',85000]]},
+  {n:'Ron Viejo de Caldas', i:'ron-tradicional', s:[['Media',45000],['Botella',70000],['Litro',88000]]},
   {n:'Ron Carta de Oro', i:'ron-carta-oro', s:[['Media',85000],['Botella',130000]]},
-  {n:'Smirnoff Lulo', i:'smirnoff-lulo', s:[['Media',40000],['Botella',70000],['Litro',70000]]},
+  {n:'Bacardí Oscuro', i:'bacardi-oscuro', s:[['Botella',null]]},
   {n:'Smirnoff Tamarindo', i:'smirnoff-tamarindo', s:[['Media',40000],['Botella',70000]]},
-  {n:"Buchanan's 12 años", i:'buchanans', s:[['Media',125000],['Botella',210000]]},
-  {n:'Old Parr', i:'old-parr', s:[['Media 500 ml',115000],['Botella 750 ml',195000]]},
-  {n:'Chivas Regal', i:'chivas', s:[['Botella',180000]]},
+  {n:"Buchanan's 12 años", i:'buchanans', s:[['Media',115000],['Botella',200000]]},
+  {n:'Old Parr', i:'old-parr', s:[['Media',105000],['Botella',180000]]},
+  {n:'Chivas Regal', i:'chivas', s:[['Botella',170000]]},
+  {n:"Jack Daniel's Old No. 7", i:'jack-no7', s:[['Botella',null]]},
+  {n:"Jack Daniel's Honey", i:'jack-honey', s:[['Botella',null]]},
+  {n:'José Cuervo', i:'jose-cuervo', s:[['Media',null],['Botella',null]]},
+  {n:'Tequila Cuernavaca', i:'cuernavaca', s:[['Litro',null]]},
   {n:'Jägermeister', i:'jager', s:[['Media',120000],['Botella',160000]]},
-  {n:'Vino Gato Negro', i:'gato-negro', s:[['Botella',45000]]}
+  {n:'Vino Gato Negro', i:'gato-negro', s:[['Botella',55000]]}
 ];
 
 const CERVEZAS = [
-  {n:'Águila Negra', i:'aguila-negra', s:[['Lata',4000],['Pequeña',5000],['Latón',6000],['Grande',8000]]},
-  {n:'Águila Light', i:'aguila-light', s:[['Pequeña',5000],['Latón',6000],['Grande',8000]]},
-  {n:'Pilsen', i:'pilsen', s:[['Pequeña',5000],['Latón',6000],['Grande',8000]]},
-  {n:'Club Colombia Dorada', i:'club-dorada', s:[['Pequeña',5500],['Latón',6000]]},
-  {n:'Costeñita', i:'costenita', s:[['Botella',3500]]},
-  {n:'Sol', i:'sol', s:[['Botella',4000]]},
-  {n:'Michelob Ultra', i:'michelob', s:[['Botella',5500]]},
+  {n:'Águila Negra', i:'aguila-negra', s:[['Lata',4000],['Botella pequeña',5000],['Latón',6000],['Litro (Aguilón)',8000]]},
+  {n:'Águila Light', i:'aguila-light', s:[['Botella pequeña',5000],['Latón',6000],['Litro',8000]]},
+  {n:'Pilsen', i:'pilsen', s:[['Botella pequeña',5000],['Latón',6000],['Litro (Pilsenón)',8000]]},
+  {n:'Club Colombia Dorada', i:'club-dorada', s:[['Botella pequeña',5500],['Latón',6000]]},
+  {n:'Costeñita', i:'costenita', s:[['Botella pequeña',3500]]},
+  {n:'Sol', i:'sol', s:[['Botella pequeña',4000]]},
+  {n:'Michelob Ultra', i:'michelob', s:[['Botella pequeña',5000]]},
   {n:'Poker', i:'poker', s:[['Latón',6000]]},
-  {n:'Corona Extra', i:'corona', s:[['Botella',7000]]},
-  {n:'Corona Cero', i:'corona-cero', s:[['Botella',7000]]},
-  {n:'Stella Artois', i:'stella', s:[['Botella',8000]]},
-  {n:'BBC Rosé', i:'bbc-rose', s:[['Botella',8000]]},
-  {n:'3 Cordilleras', i:'tres-cordilleras', s:[['Verde-Negra',7000],['Rosada',7000],['Roja',7000]]}
+  {n:'Corona Extra', i:'corona', s:[['Botella pequeña',7000]]},
+  {n:'Corona Cero', i:'corona-cero', s:[['Botella pequeña',7000]]},
+  {n:'Stella Artois', i:'stella', s:[['Botella pequeña',7000]]},
+  {n:'BBC Rosé', i:'bbc-rose', s:[['Botella pequeña',6000]]},
+  {n:'Mítica', i:'mitica', s:[['Clara · Botella pequeña',5000],['Oscura · Botella pequeña',5000]]},
+  {n:'3 Cordilleras', i:'tres-cordilleras', s:[['Verde-Negra',7000],['Rosada',6000],['Roja',7000]]}
 ];
 
 const LISTOS = [
-  ['Cuate fresa, limón o mango',7000],['Reeds Citrus o Rosé',6000],['Smirnoff Ice Original',10000],
-  ['Smirnoff Ice Manzana Verde 275 ml',10000],['Smirnoff Ice Rojo 275 ml',10000],['Spicy Tamarindo latón',13000],['Four Loko',18000]
+  ['Cuate pequeño',6000,'Fresa, limón o mango'],['Cuate grande',10000,'Fresa, limón o mango'],['Reeds Citrus o Rosé',6000],
+  ['Smirnoff Ice Manzana Verde 275 ml',10000],['Smirnoff Ice Rojo 275 ml',10000],['Spicy Tamarindo latón',12000],['Four Loko',18000]
 ];
 
 const GRANIZADOS = {
@@ -163,30 +170,37 @@ const GRANIZADOS = {
   sin:['Bon Bon Bum','Maracuyá','Red Bull'],
   precios:[['Con licor · pequeño',8000],['Con licor · grande',16000],['Sin licor · pequeño',7000]]
 };
-const SODAS = ['Mora azul','Tamarindo','Manzana verde','Maracuyá','Mango biche','Frutos rojos','Fresa'];
+const SODAS = ['Mora azul','Tamarindo','Manzana verde','Maracuyá','Mango biche','Frutos rojos'];
 
 const BEBIDAS = [
-  ['Agua botella 600 ml',2500],['Vive 100 · 240 ml',3000],['Pony Malta',3500],['Coca-Cola 400 ml',4000],['Soda Bretaña 330 ml',4000],
-  ['Colombiana Cola y Pola 330 ml',4000],['Hit 500 ml',4000],['Mr Tea',4000],['Gatorade',4000],['Amper 473 ml',4000],['Vive 100 · 380 ml',4000],
+  ['Agua botella 600 ml',2500],['Pony Malta',3500],['Coca-Cola 400 ml',4000],['Soda Bretaña 330 ml',4000],
+  ['Colombiana Cola y Pola 330 ml',4000],['Gatorade',4000],['Amper 473 ml',4000],['Vive 100 · 380 ml',4000],
   ['Bretaña 1,5 L',6000],['Red Bull',10000],['Electrolit',10000]
 ];
 const ADICIONALES = [['Michelar tu bebida',2000],['Michelar con Tajín y chamoy',3000]];
 const SNACKS = [
-  ['Halls (unidad)',300],['Bon Bon Bum',800],['Trident x3',1500],['Halls barra',3000],
+  ['Halls (unidad)',300],['Bon Bon Bum',800],['Trident x3',2000],['Halls barra',3000],
   ['De Todito pequeño',4000,'Rojo, azul, verde o amarillo'],['De Todito grande',10000,'Rojo, azul, verde o amarillo']
 ];
 
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const head2 = '<div class="cols"><span>En el local</span><span>Para llevar</span></div>';
 const head1 = '<div class="cols"><span>Precio</span></div>';
-const row = (n,v,sm,two) => `<div class="row" data-k="${esc((n+' '+(sm||'')).toLowerCase())}"><span class="n">${esc(n)}${sm?`<small>${esc(sm)}</small>`:''}</span><span class="p l">${cop(v)}</span>${two?`<span class="p t">${cop(llevar(v))}</span>`:''}</div>`;
-const boxes = (arr,two) => `<div class="grid">${arr.map(g=>`<div class="box${g.i?' wi':''}" data-k="${esc(g.n.toLowerCase())}">${g.i?`<img class="pi" src="img/productos/${g.i}.jpg" alt="${esc(g.n)}" loading="lazy" width="480" height="600">`:''}<div class="bi"><h3>${esc(g.n)}</h3>${two?head2:head1}${g.s.map(([t,v])=>row(t,v,'',two)).join('')}</div></div>`).join('')}</div>`;
+const row = (n,v,sm,two) => `<div class="row" data-k="${esc((n+' '+(sm||'')).toLowerCase())}"><span class="n">${esc(n)}${sm?`<small>${esc(sm)}</small>`:''}</span><span class="p l">${cop(v)}</span></div>`;
+const boxes = (arr,two) => `<div class="grid">${arr.map(g=>`<div class="box${g.i?' wi':''}" data-k="${esc(g.n.toLowerCase())}">${g.i?`<img class="pi" src="img/productos/${g.i}.jpg" alt="${esc(g.n)}" loading="lazy" width="480" height="600">`:''}<div class="bi"><h3>${esc(g.n)}</h3>${head1}${g.s.map(([t,v])=>row(t,v)).join('')}</div></div>`).join('')}</div>`;
 const list = (arr) => `<div class="box list">${head1}${arr.map(([n,v,sm])=>row(n,v,sm)).join('')}</div>`;
 const glass = '<svg viewBox="0 0 64 80" fill="none" stroke="#45e0ff" stroke-width="2.5" stroke-linejoin="round"><path d="M10 8h44l-6 64H16z"/><path d="M13 28h38"/><circle cx="50" cy="12" r="8"/></svg>';
 
+const OBSEQUIOS = [
+  ['jp-chenet','JP. Chenet Ice Edition + copa coleccionable',80000],
+  ['santa-helena','Santa Helena + Galletas Noel',55000],
+  ['buchanans-master',"Buchanan's Master + 2 vasos",220000],
+  ['ron-viejo-caldas','Ron Viejo de Caldas Carta de Oro + vaso',120000],
+  ['gato-negro','Gato Negro + speaker',60000]
+];
 const S = [
+  {id:'obsequios', t:'Obsequios navideños', sub:'Regalos listos para entregar esta Navidad.', html:`<div class="cwrap"><div class="gifts" id="gifts" tabindex="0" aria-label="Obsequios navideños, desliza de lado a lado">${OBSEQUIOS.map(([k,n,p])=>`<figure class="gf" data-k="${esc(('obsequio regalo navidad '+n).toLowerCase())}"><img src="img/obsequios/${k}.jpg" alt="${esc(n)} ${cop(p)}" loading="lazy" width="941" height="1672"></figure>`).join('')}</div><div class="nav2"><button type="button" id="gprev" aria-label="Obsequio anterior">‹</button><button type="button" id="gnext" aria-label="Siguiente obsequio">›</button></div></div>`},
   {id:'cocteles', t:'Cócteles', sub:'Cócteles de autor preparados en la barra.', html:`<div class="show"><video src="vid/servido-1.mp4" poster="img/poster-servido-1.jpg" autoplay muted loop playsinline aria-label="Preparando un cóctel"></video><img src="img/cocteles-autor.jpg" alt="Cócteles de autor Skål"><video src="vid/servido-2.mp4" poster="img/poster-servido-2.jpg" autoplay muted loop playsinline aria-label="Sirviendo un cóctel"></video></div><div class="cwrap"><div class="cock" id="cock" tabindex="0" aria-label="Cócteles, desliza de lado a lado">${COCTELES.map(c=>`<article class="ck" data-k="${esc((c.n+' '+c.d).toLowerCase())}"><div class="ph">${c.img?`<img class="bl" src="${c.img}" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="${c.img}" alt="${esc(c.n)}" loading="lazy"${c.pos?` style="object-position:${c.pos}"`:''}>`:glass+'<em>Foto próximamente</em>'}</div><div class="b"><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p><span class="pr">${c.p?cop(c.p):'Pregunta en la barra'}</span></div></article>`).join('')}</div><div class="nav2"><button type="button" id="cprev" aria-label="Cóctel anterior">‹</button><button type="button" id="cnext" aria-label="Siguiente cóctel">›</button></div></div>`},
-  {id:'licores', t:'Licores', sub:'Media, botella y litro.', html:boxes(LICORES,true)},
+  {id:'licores', t:'Licores', sub:'Media, botella y litro.', html:boxes(LICORES)},
   {id:'cervezas', t:'Cervezas', sub:'Bien frías.', html:`<div class="banner"><img src="img/cervezas.jpg" alt="Brindis con cerveza viendo el partido en Skål" loading="lazy"></div>`+boxes(CERVEZAS)},
   {id:'listos', t:'Listos para tomar', sub:'Mezclas y bebidas con alcohol en lata o botella.', html:list(LISTOS)},
   {id:'granizados', t:'Granizados y sodas', sub:'Granizados con o sin licor y sodas saborizadas con bolitas explosivas.', html:`<div class="grid">
@@ -205,6 +219,11 @@ const tabs = document.getElementById('tabs');
 tabs.innerHTML = S.map(s=>`<a href="#${s.id}" data-id="${s.id}">${esc(s.t)}</a>`).join('');
 
 const links=[...tabs.querySelectorAll('a')];
+const gk=document.getElementById('gifts');
+const gstep=d=>{const c=gk.querySelector('.gf:not(.hide)');const w=c?c.offsetWidth+14:280;gk.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('gprev').addEventListener('click',()=>gstep(-1));
+document.getElementById('gnext').addEventListener('click',()=>gstep(1));
+gk.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();gstep(1)}if(e.key==='ArrowLeft'){e.preventDefault();gstep(-1)}});
 const ck=document.getElementById('cock');
 const step=d=>{const c=ck.querySelector('.ck:not(.hide)');const w=c?c.offsetWidth+14:300;ck.scrollBy({left:d*w,behavior:'smooth'})};
 document.getElementById('cprev').addEventListener('click',()=>step(-1));
