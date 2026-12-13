@@ -179,7 +179,7 @@ const LISTOS = [
 const GRANIZADOS = {
   con:['Coco loco','Crema de whisky','Jäger','Four Loko','Smirnoff','Bombón Boom','Tussi'],
   sin:['Bon Bon Bum','Maracuyá','Red Bull'],
-  precios:[['Con licor · pequeño',8000],['Con licor · grande',16000],['Sin licor · pequeño',7000]]
+  precios:[['Con licor · pequeño',8000,'Incluye 3 dulces'],['Con licor · grande',16000,'Incluye 5 dulces'],['Sin licor · pequeño',7000,'Incluye 3 dulces'],['Sin licor · grande',14000,'Incluye 5 dulces']]
 };
 const SODAS = ['Mora azul','Tamarindo','Manzana verde','Maracuyá','Mango biche','Frutos rojos'];
 
@@ -189,7 +189,7 @@ const BEBIDAS = [
   {n:'Coca-Cola', i:'coca', s:[['Botella 400 ml',4000]]},
   {n:'Soda Bretaña', i:'soda-bretana', s:[['Botella 330 ml',4000]]},
   {n:'Bretaña 1,5 L', i:'bretana-15', s:[['Botella 1,5 L',6000]]},
-  {n:'Colombiana Cola y Pola', i:'colombiana', s:[['Botella 330 ml',4000]]},
+  {n:'Colombiana Cola y Pola', i:'colombiana', s:[['Botella 330 ml',4000],['Lata',4000]]},
   {n:'Gatorade', i:'gatorade', s:[['Botella',4000]]},
   {n:'Amper', i:'amper', s:[['Lata 473 ml',4000]]},
   {n:'Vive 100', i:'vive100', s:[['Botella 380 ml',4000]]},
@@ -225,7 +225,7 @@ const S = [
   {id:'granizados', t:'Granizados y sodas', sub:'Granizados con o sin licor y sodas saborizadas con bolitas explosivas.', bg:'img/fondos/granizados.jpg', pos:'center 68%', html:`<div class="grid">
     <div class="box" data-k="granizado con licor ${GRANIZADOS.con.join(' ').toLowerCase()}"><h3>Granizados con licor</h3><div class="chips">${GRANIZADOS.con.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
     <div class="box" data-k="granizado sin licor ${GRANIZADOS.sin.join(' ').toLowerCase()}"><h3>Granizados sin licor</h3><div class="chips">${GRANIZADOS.sin.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
-    <div class="box" data-k="granizado precio pequeño grande"><h3>Precios granizados</h3>${head1}${GRANIZADOS.precios.map(([t,v])=>row(t,v)).join('')}</div>
+    <div class="box" data-k="granizado precio pequeño grande"><h3>Precios granizados</h3>${head1}${GRANIZADOS.precios.map(([t,v,d])=>row(t,v,d)).join('')}</div>
     <div class="box" data-k="soda sodas saborizada ${SODAS.join(' ').toLowerCase()}"><h3>Sodas saborizadas</h3><p class="sub" style="margin:0 0 8px">Vaso michelado, sirope, limón, soda y bolitas explosivas.</p><div class="chips">${SODAS.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
   </div>`},
   {id:'bebidas', t:'Bebidas', sub:'Gaseosas, aguas, hidratantes y energizantes.', html:boxes(BEBIDAS)+`<h3 style="margin:22px 0 10px;font-size:19px">Adicionales</h3>`+list(ADICIONALES)},
