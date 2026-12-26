@@ -135,17 +135,19 @@ const LICORES = [
   {n:'Aguardiente Antioqueño Verde', i:'ag-verde', s:[['Media',38000],['Botella',63000],['Litro',82000]]},
   {n:'Manzanares', i:'manzanares', s:[['Media',40000],['Botella',65000],['Litro',85000]]},
   {n:'Ron Esencial', i:'ron-esencial', s:[['Media',40000],['Botella',65000],['Litro',85000]]},
-  {n:'Ron Viejo de Caldas', i:'ron-tradicional', s:[['Media',45000],['Botella',70000],['Litro',88000]]},
+  {n:'Ron Viejo de Caldas', i:'ron-tradicional', s:[['Media',45000],['Botella',70000],['Litro',88000],['Tetra pack 1 L',80000]]},
+  {n:'Ron Viejo de Caldas Juan de la Cruz 5 años', i:'juan-de-la-cruz', s:[['Media',45000],['Botella',80000]]},
   {n:'Ron Carta de Oro', i:'ron-carta-oro', s:[['Media',85000],['Botella',130000]]},
   {n:'Bacardí Oscuro', i:'bacardi-oscuro', s:[['Botella',null]]},
+  {n:'Ron Búfalo', s:[['Botella',62000]]},
   {n:'Smirnoff Tamarindo', i:'smirnoff-tamarindo', s:[['Media',40000],['Botella',70000]]},
   {n:"Buchanan's 12 años", i:'buchanans', s:[['Media',115000],['Botella',200000]]},
   {n:'Old Parr', i:'old-parr', s:[['Media',105000],['Botella',180000]]},
   {n:'Chivas Regal', i:'chivas', s:[['Botella',170000]]},
   {n:"Jack Daniel's Old No. 7", i:'jack-no7', s:[['Botella',null]]},
   {n:"Jack Daniel's Honey", i:'jack-honey', s:[['Botella',null]]},
-  {n:'José Cuervo', i:'jose-cuervo', s:[['Media',null],['Botella',null]]},
-  {n:'Tequila Cuernavaca', i:'cuernavaca', s:[['Litro',null]]},
+  {n:'José Cuervo', i:'jose-cuervo', s:[['Media',70000],['Botella',null]]},
+  {n:'Tequila Cuernavaca', i:'cuernavaca', s:[['Litro',110000]]},
   {n:'Jägermeister', i:'jager', s:[['Media',120000],['Botella',160000]]},
   {n:'Vino Gato Negro', i:'gato-negro', s:[['Botella',55000]]}
 ];
@@ -155,14 +157,18 @@ const CERVEZAS = [
   {n:'Águila Light', i:'aguila-light', s:[['Botella pequeña',5000],['Latón',6000],['Litro',8000]]},
   {n:'Pilsen', i:'pilsen', s:[['Botella pequeña',5000],['Latón',6000],['Litro (Pilsenón)',8000]]},
   {n:'Club Colombia Dorada', i:'club-dorada', s:[['Botella pequeña',5500],['Latón',6000]]},
+  {n:'Club Colombia Trigo', i:'club-trigo', s:[['Lata',4500]]},
+  {n:'Club Colombia Roja', i:'club-roja', s:[['Lata',4500]]},
   {n:'Costeñita', i:'costenita', s:[['Botella pequeña',3500]]},
   {n:'Sol', i:'sol', s:[['Botella pequeña',4000]]},
   {n:'Michelob Ultra', i:'michelob', s:[['Botella pequeña',5000]]},
   {n:'Poker', i:'poker', s:[['Latón',6000]]},
   {n:'Corona Extra', i:'corona', s:[['Botella pequeña',7000]]},
   {n:'Corona Cero', i:'corona-cero', s:[['Botella pequeña',7000]]},
+  {n:'Modelo Especial', i:'modelo', s:[['Botella pequeña',7000]]},
   {n:'Stella Artois', i:'stella', s:[['Botella pequeña',7000]]},
   {n:'BBC Rosé', i:'bbc-rose', s:[['Botella pequeña',6000]]},
+  {n:'Refajo Andina', i:'refajo-andina', s:[['Lata',4000]]},
   {n:'Mítica', i:'mitica', s:[['Clara · Botella pequeña',5000],['Oscura · Botella pequeña',5000]]},
   {n:'3 Cordilleras', i:'tres-cordilleras', s:[['Verde-Negra',7000],['Rosada',6000],['Roja',7000]]}
 ];
@@ -172,6 +178,7 @@ const LISTOS = [
   {n:"Redd's Citrus o Rosé", i:'reeds', s:[['Lata',6000]]},
   {n:'Smirnoff Ice Manzana Verde', i:'smirnoff-ice-verde', s:[['Botella 275 ml',10000]]},
   {n:'Smirnoff Ice Rojo', i:'smirnoff-ice-rojo', s:[['Botella 275 ml',10000]]},
+  {n:'Smirnoff Manzana', i:'smirnoff-ice-verde', s:[['Unidad',8000]]},
   {n:'Spicy Tamarindo', i:'spicy-tamarindo', s:[['Latón',12000]]},
   {n:'Four Loko', i:'four-loko', s:[['Lata',18000]]}
 ];
@@ -186,7 +193,12 @@ const SODAS = ['Mora azul','Tamarindo','Manzana verde','Maracuyá','Mango biche'
 const BEBIDAS = [
   {n:'Agua Cristal', i:'agua', s:[['Botella 600 ml',2500]]},
   {n:'Pony Malta', i:'pony', s:[['Botella',3500]]},
-  {n:'Coca-Cola', i:'coca', s:[['Botella 400 ml',4000]]},
+  {n:'Coca-Cola', i:'coca', s:[['Botella 400 ml',4000],['Lata',4000],['Botella 1,5 L',7000]]},
+  {n:'Sprite', i:'sprite', s:[['Botella 400 ml',4000],['Botella 1,5 L',7000]]},
+  {n:'Quatro', i:'cuatro', s:[['Botella 1,5 L',7000]]},
+  {n:'Ginger Ale', i:'ginger', s:[['Botella 380 ml',4000]]},
+  {n:'Fuze Tea', i:'fuze-tea', s:[['Botella 400 ml',4000]]},
+  {n:'Agua Brisa Manzana', i:'brisa-manzana', s:[['Botella',4000]]},
   {n:'Soda Bretaña', i:'soda-bretana', s:[['Botella 330 ml',4000]]},
   {n:'Bretaña 1,5 L', i:'bretana-15', s:[['Botella 1,5 L',6000]]},
   {n:'Colombiana Cola y Pola', i:'colombiana', s:[['Botella 330 ml',3500],['Lata',4000]]},
@@ -194,11 +206,12 @@ const BEBIDAS = [
   {n:'Amper', i:'amper', s:[['Lata 473 ml',4000]]},
   {n:'Vive 100', i:'vive100', s:[['Botella 380 ml',4000]]},
   {n:'Red Bull', i:'red-bull', s:[['Lata',10000]]},
+  {n:'Monster', i:'monster', s:[['Lata',10000]]},
   {n:'Electrolit', i:'electrolit', s:[['Botella',10000]]}
 ];
 const ADICIONALES = [['Michelar tu bebida',2000],['Michelar con Tajín y chamoy',3000]];
 const SNACKS = [
-  ['Halls (unidad)',300],['Bon Bon Bum',800],['Trident x3',2000],['Halls barra',3000],
+  ['Halls (unidad)',300],['Bon Bon Bum',800],['Trident x3',2000],['Halls barra',3000],['Pringles',8000],
   ['De Todito pequeño',4000,'Rojo, azul, verde o amarillo'],['De Todito grande',10000,'Rojo, azul, verde o amarillo']
 ];
 
