@@ -120,7 +120,7 @@ footer{text-align:center;color:#6f84a3;font-size:13px;padding:24px 16px 40px;bor
 {
 // Precios en pesos colombianos. null = Consultar.
 
-const cop = v => v==null ? 'Consultar' : '$' + v.toLocaleString('es-CO');
+const cop = v => v==null ? 'Consultar' : v==='agotado' ? 'Agotado' : '$' + v.toLocaleString('es-CO');
 
 const COCTELES = [
   {n:'Margarita Skål', d:'Margarita mix y vodka, borde escarchado con sal y limón.', p:12000, img:'img/margarita.jpg'},
@@ -138,15 +138,15 @@ const LICORES = [
   {n:'Ron Viejo de Caldas', i:'ron-tradicional', s:[['Media',45000],['Botella',70000],['Litro',88000],['Tetra pack 1 L',80000]]},
   {n:'Ron Viejo de Caldas Juan de la Cruz 5 años', i:'juan-de-la-cruz', s:[['Media',45000],['Botella',80000]]},
   {n:'Ron Carta de Oro', i:'ron-carta-oro', s:[['Media',85000],['Botella',130000]]},
-  {n:'Bacardí Oscuro', i:'bacardi-oscuro', s:[['Botella',null]]},
-  {n:'Licor de ron Bufón', i:'bufon', s:[['Botella',62000]]},
+  {n:'Bacardí Oscuro', i:'bacardi-oscuro', s:[['Botella',60000]]},
+  {n:'Ron Bufón', i:'bufon', s:[['Botella',62000]]},
   {n:'Smirnoff Tamarindo', i:'smirnoff-tamarindo', s:[['Media',40000],['Botella',70000]]},
   {n:"Buchanan's 12 años", i:'buchanans', s:[['Media',115000],['Botella',200000]]},
   {n:'Old Parr', i:'old-parr', s:[['Media',105000],['Botella',180000]]},
   {n:'Chivas Regal', i:'chivas', s:[['Botella',170000]]},
   {n:"Jack Daniel's Old No. 7", i:'jack-no7', s:[['Botella',155000]]},
   {n:"Jack Daniel's Honey", i:'jack-honey', s:[['Botella',155000]]},
-  {n:'José Cuervo', i:'jose-cuervo', s:[['Media',70000],['Botella',null]]},
+  {n:'José Cuervo', i:'jose-cuervo', s:[['Media','agotado'],['Botella','agotado']]},
   {n:'Tequila Cuernavaca', i:'cuernavaca', s:[['Litro',110000]]},
   {n:'Jägermeister', i:'jager', s:[['Media',120000],['Botella',160000]]},
   {n:'Vino Gato Negro', i:'gato-negro', s:[['Botella',55000]]}
