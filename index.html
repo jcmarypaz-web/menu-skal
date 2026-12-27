@@ -181,7 +181,7 @@ const CERVEZAS = [
   {n:'Corona Cero', i:'corona-cero', s:[['Botella pequeña',7000]]},
   {n:'Modelo Especial', i:'modelo', s:[['Botella pequeña',7000]]},
   {n:'Stella Artois', i:'stella', s:[['Botella pequeña',7000]]},
-  {n:'BBC Rosé', i:'bbc-rose', s:[['Botella pequeña',6000]]},
+  {n:'BBC Rosé', i:'bbc-rose', s:[['Botella pequeña','agotado']]},
   {n:'Refajo Andina', i:'refajo-andina', s:[['Lata',4000]]},
   {n:'Colombiana Cola y Pola', i:'colombiana', s:[['Botella 330 ml',3500],['Lata',4000]]},
   {n:'Mítica', i:'mitica', s:[['Clara · Botella pequeña',5000],['Oscura · Botella pequeña',5000]]},
@@ -190,7 +190,7 @@ const CERVEZAS = [
 
 const LISTOS = [
   {n:'Cuate (fresa, limón o mango)', alt:'Los Cuates, cóctel con tequila', i:'cuate', s:[['Pequeño',6000],['Grande',10000]]},
-  {n:"Redd's Citrus o Rosé", i:'reeds', s:[['Lata',6000]]},
+  {n:"Redd's Citrus o Rosé", i:'reeds', s:[['Lata','agotado']]},
   {n:'Smirnoff Ice manzana roja o verde', i:'smirnoff-ice-verde', s:[['Botella personal 275 ml',8000]]},
   {n:'Spicy Tamarindo', alt:'Smirnoff Spicy Tamarindo en lata', i:'spicy-tamarindo', s:[['Latón',12000]]},
   {n:'Four Loko', i:'four-loko', s:[['Lata',18000]]}
@@ -244,8 +244,8 @@ const LIC_G = [
   ['Otros licores y vino',['baileys','jager','gato-negro','four-loko']]
 ];
 const CER_G = [
-  ['Nacionales',['aguila-negra','aguila-light','pilsen','club-dorada','club-trigo','club-roja','costenita','poker','bbc-rose','tres-cordilleras','mitica','refajo-andina','reeds','colombiana']],
-  ['Internacionales',['corona','corona-cero','modelo','stella','michelob','sol']]
+  ['Nacionales',['aguila-negra','aguila-light','pilsen','club-dorada','club-trigo','club-roja','costenita','poker','tres-cordilleras','mitica','refajo-andina','colombiana']],
+  ['Internacionales',['corona','corona-cero','modelo','stella','michelob','sol','bbc-rose','reeds']]
 ];
 const list = (arr) => `<div class="box list">${head1}${arr.map(([n,v,sm])=>row(n,v,sm)).join('')}</div>`;
 const glass = '<svg viewBox="0 0 64 80" fill="none" stroke="#45e0ff" stroke-width="2.5" stroke-linejoin="round"><path d="M10 8h44l-6 64H16z"/><path d="M13 28h38"/><circle cx="50" cy="12" r="8"/></svg>';
