@@ -111,6 +111,7 @@ footer{text-align:center;color:#6f84a3;font-size:13px;padding:24px 16px 40px;bor
 .grp[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 .grp[open]>summary{border-bottom:1px solid var(--line);color:var(--cyan)}
 .grp>.grid{padding:12px}
+.box h3 .alt{display:block;margin-top:3px;font-size:13px;font-weight:500;color:var(--soft)}
 .grp .box{background:var(--bg)}
 </style>
 </head>
@@ -160,6 +161,7 @@ const LICORES = [
   {n:"Jack Daniel's Manzana Verde", i:'jack-apple', s:[['Botella',155000]]},
   {n:'José Cuervo', i:'jose-cuervo', s:[['Media',70000],['Botella','agotado']]},
   {n:'Tequila Cuernavaca', i:'cuernavaca', s:[['Litro',110000]]},
+  {n:'Crema de whisky Baileys', i:'baileys', s:[['Botella 700 ml',100000]]},
   {n:'Jägermeister', i:'jager', s:[['Media',120000],['Botella',160000]]},
   {n:'Vino Gato Negro', i:'gato-negro', s:[['Botella',55000]]}
 ];
@@ -187,12 +189,10 @@ const CERVEZAS = [
 ];
 
 const LISTOS = [
-  {n:'Los Cuates, cóctel con tequila (fresa, limón o mango)', i:'cuate', s:[['Pequeño',6000],['Grande',10000]]},
+  {n:'Cuate (fresa, limón o mango)', alt:'Los Cuates, cóctel con tequila', i:'cuate', s:[['Pequeño',6000],['Grande',10000]]},
   {n:"Redd's Citrus o Rosé", i:'reeds', s:[['Lata',6000]]},
-  {n:'Smirnoff Ice Manzana Verde', i:'smirnoff-ice-verde', s:[['Botella 275 ml',10000]]},
-  {n:'Smirnoff Ice Rojo', i:'smirnoff-ice-rojo', s:[['Botella 275 ml',10000]]},
-  {n:'Smirnoff Manzana', k:'smirnoff-manzana', i:'smirnoff-ice-verde', s:[['Unidad',8000]]},
-  {n:'Smirnoff Spicy Tamarindo en lata', i:'spicy-tamarindo', s:[['Latón',12000]]},
+  {n:'Smirnoff Ice manzana roja o verde', i:'smirnoff-ice-verde', s:[['Botella personal 275 ml',8000]]},
+  {n:'Spicy Tamarindo', alt:'Smirnoff Spicy Tamarindo en lata', i:'spicy-tamarindo', s:[['Latón',12000]]},
   {n:'Four Loko', i:'four-loko', s:[['Lata',18000]]}
 ];
 
@@ -216,11 +216,13 @@ const BEBIDAS = [
   {n:'Bretaña 1,5 L', i:'bretana-15', s:[['Botella 1,5 L',6000]]},
   {n:'Colombiana Cola y Pola', i:'colombiana', s:[['Botella 330 ml',3500],['Lata',4000]]},
   {n:'Gatorade', i:'gatorade', s:[['Botella',4000]]},
-  {n:'Amper', i:'amper', s:[['Lata 473 ml',4000]]},
-  {n:'Vive 100', i:'vive100', s:[['Botella 380 ml',4000]]},
-  {n:'Red Bull', i:'red-bull', s:[['Lata',10000]]},
-  {n:'Monster', i:'monster', s:[['Lata',10000]]},
   {n:'Electrolit', i:'electrolit', s:[['Botella',10000]]}
+];
+const ENERGIZANTES = [
+  {n:'Vive 100', i:'vive100', s:[['Botella 380 ml',4000]]},
+  {n:'Amper', i:'amper', s:[['Lata 473 ml',4000]]},
+  {n:'Red Bull', i:'red-bull', s:[['Lata',10000]]},
+  {n:'Monster', i:'monster', s:[['Lata',10000]]}
 ];
 const ADICIONALES = [['Michelar tu bebida',2000],['Michelar con Tajín y chamoy',3000]];
 const SNACKS = [
@@ -231,15 +233,15 @@ const SNACKS = [
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const head1 = '<div class="cols"><span>Precio</span></div>';
 const row = (n,v,sm,two) => `<div class="row" data-k="${esc((n+' '+(sm||'')).toLowerCase())}"><span class="n">${esc(n)}${sm?`<small>${esc(sm)}</small>`:''}</span><span class="p l">${cop(v)}</span></div>`;
-const boxes = (arr,two) => `<div class="grid">${arr.map(g=>`<div class="box${g.i?' wi':''}" data-k="${esc(g.n.toLowerCase())}">${g.i?`<img class="pi" src="img/productos/${g.i}.jpg?v=5" alt="${esc(g.n)}" loading="lazy" width="480" height="600">`:''}<div class="bi"><h3>${esc(g.n)}</h3>${head1}${g.s.map(([t,v])=>row(t,v)).join('')}</div></div>`).join('')}</div>`;
+const boxes = (arr,two) => `<div class="grid">${arr.map(g=>`<div class="box${g.i?' wi':''}" data-k="${esc((g.n+' '+(g.alt||'')).toLowerCase())}">${g.i?`<img class="pi" src="img/productos/${g.i}.jpg?v=6" alt="${esc(g.n)}" loading="lazy" width="480" height="600">`:''}<div class="bi"><h3>${esc(g.n)}${g.alt?`<small class="alt">${esc(g.alt)}</small>`:''}</h3>${head1}${g.s.map(([t,v])=>row(t,v)).join('')}</div></div>`).join('')}</div>`;
 const groups = (arr,G) => G.map(([t,ks])=>{const it=ks.map(k=>arr.find(g=>(g.k||g.i)===k)).filter(Boolean);return `<details class="grp"><summary>${esc(t)}<span class="ct">${it.length}</span></summary>${boxes(it)}</details>`}).join('');
 const LIC_G = [
   ['Aguardiente',['ag-azul','ag-rojo','ag-verde','manzanares']],
   ['Ron',['ron-esencial','ron-tradicional','juan-de-la-cruz','ron-carta-oro','bacardi-oscuro','bufon']],
   ['Whisky',['buchanans','old-parr','chivas','jack-no7','jack-honey','jack-apple']],
   ['Tequila',['jose-cuervo','cuernavaca','cuate']],
-  ['Vodka',['absolut','smirnoff-tamarindo','smirnoff-ice-verde','smirnoff-ice-rojo','smirnoff-manzana','spicy-tamarindo']],
-  ['Otros licores y vino',['jager','gato-negro','four-loko']]
+  ['Vodka',['absolut','smirnoff-tamarindo','smirnoff-ice-verde','spicy-tamarindo']],
+  ['Otros licores y vino',['baileys','jager','gato-negro','four-loko']]
 ];
 const CER_G = [
   ['Nacionales',['aguila-negra','aguila-light','pilsen','club-dorada','club-trigo','club-roja','costenita','poker','bbc-rose','tres-cordilleras','mitica','refajo-andina','reeds','colombiana']],
@@ -264,7 +266,8 @@ const S = [
     <div class="box" data-k="granizado precio pequeño grande"><h3>Precios granizados</h3>${head1}${GRANIZADOS.precios.map(([t,v,d])=>row(t,v,d)).join('')}</div>
     <div class="box" data-k="soda sodas saborizada ${SODAS.join(' ').toLowerCase()}"><h3>Sodas saborizadas</h3><p class="sub" style="margin:0 0 8px">Vaso michelado, sirope, limón, soda y bolitas explosivas.</p><div class="chips">${SODAS.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
   </div>`},
-  {id:'bebidas', t:'Bebidas', sub:'Gaseosas, aguas, hidratantes y energizantes.', html:boxes(BEBIDAS)+`<h3 style="margin:22px 0 10px;font-size:19px">Adicionales</h3>`+list(ADICIONALES)},
+  {id:'bebidas', t:'Bebidas', sub:'Gaseosas, aguas e hidratantes.', html:boxes(BEBIDAS)+`<h3 style="margin:22px 0 10px;font-size:19px">Adicionales</h3>`+list(ADICIONALES)},
+  {id:'energizantes', t:'Energizantes', sub:'Para seguir la noche con toda.', html:boxes(ENERGIZANTES)},
   {id:'snacks', t:'Snacks y dulces', sub:'Para acompañar el partido.', html:list(SNACKS)}
 ];
 
