@@ -232,7 +232,7 @@ const SNACKS = [
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const head1 = '<div class="cols"><span>Precio</span></div>';
 const row = (n,v,sm,two) => `<div class="row" data-k="${esc((n+' '+(sm||'')).toLowerCase())}"><span class="n">${esc(n)}${sm?`<small>${esc(sm)}</small>`:''}</span><span class="p l">${cop(v)}</span></div>`;
-const boxes = (arr,two) => `<div class="grid">${arr.map(g=>`<div class="box${g.i?' wi':''}" data-k="${esc((g.n+' '+(g.alt||'')).toLowerCase())}">${g.i?`<img class="pi" src="img/productos/${g.i}.jpg?v=6" alt="${esc(g.n)}" loading="lazy" width="480" height="600">`:''}<div class="bi"><h3>${esc(g.n)}${g.alt?`<small class="alt">${esc(g.alt)}</small>`:''}</h3>${head1}${g.s.map(([t,v])=>row(t,v)).join('')}</div></div>`).join('')}</div>`;
+const boxes = (arr,two) => `<div class="grid">${arr.map(g=>`<div class="box${g.i?' wi':''}" data-k="${esc((g.n+' '+(g.alt||'')).toLowerCase())}">${g.i?`<img class="pi" src="img/productos/${g.i}.jpg?v=7" alt="${esc(g.n)}" loading="lazy" width="480" height="600">`:''}<div class="bi"><h3>${esc(g.n)}${g.alt?`<small class="alt">${esc(g.alt)}</small>`:''}</h3>${head1}${g.s.map(([t,v])=>row(t,v)).join('')}</div></div>`).join('')}</div>`;
 const groups = (arr,G) => G.map(([t,ks])=>{const it=ks.map(k=>arr.find(g=>(g.k||g.i)===k)).filter(Boolean);return `<details class="grp"><summary>${esc(t)}<span class="ct">${it.length}</span></summary>${boxes(it)}</details>`}).join('');
 const LIC_G = [
   ['Aguardiente',['ag-azul','ag-rojo','ag-verde','manzanares']],
