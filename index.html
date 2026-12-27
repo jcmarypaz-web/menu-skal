@@ -187,12 +187,12 @@ const CERVEZAS = [
 ];
 
 const LISTOS = [
-  {n:'Cuate (fresa, limón o mango)', i:'cuate', s:[['Pequeño',6000],['Grande',10000]]},
+  {n:'Los Cuates, cóctel con tequila (fresa, limón o mango)', i:'cuate', s:[['Pequeño',6000],['Grande',10000]]},
   {n:"Redd's Citrus o Rosé", i:'reeds', s:[['Lata',6000]]},
   {n:'Smirnoff Ice Manzana Verde', i:'smirnoff-ice-verde', s:[['Botella 275 ml',10000]]},
   {n:'Smirnoff Ice Rojo', i:'smirnoff-ice-rojo', s:[['Botella 275 ml',10000]]},
-  {n:'Smirnoff Manzana', i:'smirnoff-ice-verde', s:[['Unidad',8000]]},
-  {n:'Spicy Tamarindo', i:'spicy-tamarindo', s:[['Latón',12000]]},
+  {n:'Smirnoff Manzana', k:'smirnoff-manzana', i:'smirnoff-ice-verde', s:[['Unidad',8000]]},
+  {n:'Smirnoff Spicy Tamarindo en lata', i:'spicy-tamarindo', s:[['Latón',12000]]},
   {n:'Four Loko', i:'four-loko', s:[['Lata',18000]]}
 ];
 
@@ -232,17 +232,17 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const head1 = '<div class="cols"><span>Precio</span></div>';
 const row = (n,v,sm,two) => `<div class="row" data-k="${esc((n+' '+(sm||'')).toLowerCase())}"><span class="n">${esc(n)}${sm?`<small>${esc(sm)}</small>`:''}</span><span class="p l">${cop(v)}</span></div>`;
 const boxes = (arr,two) => `<div class="grid">${arr.map(g=>`<div class="box${g.i?' wi':''}" data-k="${esc(g.n.toLowerCase())}">${g.i?`<img class="pi" src="img/productos/${g.i}.jpg?v=5" alt="${esc(g.n)}" loading="lazy" width="480" height="600">`:''}<div class="bi"><h3>${esc(g.n)}</h3>${head1}${g.s.map(([t,v])=>row(t,v)).join('')}</div></div>`).join('')}</div>`;
-const groups = (arr,G) => G.map(([t,ks])=>{const it=ks.map(k=>arr.find(g=>g.i===k)).filter(Boolean);return `<details class="grp"><summary>${esc(t)}<span class="ct">${it.length}</span></summary>${boxes(it)}</details>`}).join('');
+const groups = (arr,G) => G.map(([t,ks])=>{const it=ks.map(k=>arr.find(g=>(g.k||g.i)===k)).filter(Boolean);return `<details class="grp"><summary>${esc(t)}<span class="ct">${it.length}</span></summary>${boxes(it)}</details>`}).join('');
 const LIC_G = [
   ['Aguardiente',['ag-azul','ag-rojo','ag-verde','manzanares']],
   ['Ron',['ron-esencial','ron-tradicional','juan-de-la-cruz','ron-carta-oro','bacardi-oscuro','bufon']],
   ['Whisky',['buchanans','old-parr','chivas','jack-no7','jack-honey','jack-apple']],
-  ['Tequila',['jose-cuervo','cuernavaca']],
-  ['Vodka',['absolut','smirnoff-tamarindo']],
-  ['Otros licores y vino',['jager','gato-negro']]
+  ['Tequila',['jose-cuervo','cuernavaca','cuate']],
+  ['Vodka',['absolut','smirnoff-tamarindo','smirnoff-ice-verde','smirnoff-ice-rojo','smirnoff-manzana','spicy-tamarindo']],
+  ['Otros licores y vino',['jager','gato-negro','four-loko']]
 ];
 const CER_G = [
-  ['Nacionales',['aguila-negra','aguila-light','pilsen','club-dorada','club-trigo','club-roja','costenita','poker','bbc-rose','tres-cordilleras','mitica','refajo-andina','colombiana']],
+  ['Nacionales',['aguila-negra','aguila-light','pilsen','club-dorada','club-trigo','club-roja','costenita','poker','bbc-rose','tres-cordilleras','mitica','refajo-andina','reeds','colombiana']],
   ['Internacionales',['corona','corona-cero','modelo','stella','michelob','sol']]
 ];
 const list = (arr) => `<div class="box list">${head1}${arr.map(([n,v,sm])=>row(n,v,sm)).join('')}</div>`;
@@ -256,9 +256,8 @@ const OBSEQUIOS = [
 const S = [
   {id:'obsequios', t:'Obsequios navideños', sub:'Regalos listos para entregar esta Navidad.', html:`<div class="cwrap"><div class="gifts" id="gifts" tabindex="0" aria-label="Obsequios navideños, desliza de lado a lado">${OBSEQUIOS.map(([k,n,p])=>`<figure class="gf" data-k="${esc(('obsequio regalo navidad '+n).toLowerCase())}"><img src="img/obsequios/${k}.jpg" alt="${esc(n)} ${cop(p)}" loading="lazy" width="941" height="1672"></figure>`).join('')}</div><div class="nav2"><button type="button" id="gprev" aria-label="Obsequio anterior">‹</button><button type="button" id="gnext" aria-label="Siguiente obsequio">›</button></div></div>`},
   {id:'cocteles', t:'Cócteles', sub:'Cócteles de autor preparados en la barra.', html:`<div class="show"><video src="vid/servido-1.mp4" poster="img/poster-servido-1.jpg" autoplay muted loop playsinline aria-label="Preparando un cóctel"></video><img src="img/cocteles-autor.jpg" alt="Cócteles de autor Skål"><video src="vid/servido-2.mp4" poster="img/poster-servido-2.jpg" autoplay muted loop playsinline aria-label="Sirviendo un cóctel"></video></div><div class="cwrap"><div class="cock" id="cock" tabindex="0" aria-label="Cócteles, desliza de lado a lado">${COCTELES.map(c=>`<article class="ck" data-k="${esc((c.n+' '+c.d).toLowerCase())}"><div class="ph">${c.img?`<img class="bl" src="${c.img}" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="${c.img}" alt="${esc(c.n)}" loading="lazy"${c.pos?` style="object-position:${c.pos}"`:''}>`:glass+'<em>Foto próximamente</em>'}</div><div class="b"><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p><span class="pr">${c.p?cop(c.p):'Pregunta en la barra'}</span></div></article>`).join('')}</div><div class="nav2"><button type="button" id="cprev" aria-label="Cóctel anterior">‹</button><button type="button" id="cnext" aria-label="Siguiente cóctel">›</button></div></div>`},
-  {id:'licores', t:'Licores', sub:'Media, botella y litro.', bg:'img/fondos/balde.jpg', pos:'center 55%', html:groups(LICORES,LIC_G)},
-  {id:'cervezas', t:'Cervezas', sub:'Bien frías, nacionales e importadas.', bg:'img/cervezas.jpg', pos:'center 40%', html:groups(CERVEZAS,CER_G)},
-  {id:'listos', t:'Listos para tomar', sub:'Mezclas y bebidas con alcohol en lata o botella.', html:boxes(LISTOS)},
+  {id:'licores', t:'Licores', sub:'Media, botella y litro.', bg:'img/fondos/balde.jpg', pos:'center 55%', html:groups(LICORES.concat(LISTOS),LIC_G)},
+  {id:'cervezas', t:'Cervezas', sub:'Bien frías, nacionales e importadas.', bg:'img/cervezas.jpg', pos:'center 40%', html:groups(CERVEZAS.concat(LISTOS),CER_G)},
   {id:'granizados', t:'Granizados y sodas', sub:'Granizados con o sin licor y sodas saborizadas con bolitas explosivas.', bg:'img/fondos/granizados.jpg', pos:'center 68%', html:`<div class="grid">
     <div class="box" data-k="granizado con licor ${GRANIZADOS.con.join(' ').toLowerCase()}"><h3>Granizados con licor</h3><div class="chips">${GRANIZADOS.con.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
     <div class="box" data-k="granizado sin licor ${GRANIZADOS.sin.join(' ').toLowerCase()}"><h3>Granizados sin licor</h3><div class="chips">${GRANIZADOS.sin.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
