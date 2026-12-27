@@ -146,6 +146,7 @@ const LICORES = [
   {n:'Chivas Regal', i:'chivas', s:[['Botella',170000]]},
   {n:"Jack Daniel's Old No. 7", i:'jack-no7', s:[['Botella',155000]]},
   {n:"Jack Daniel's Honey", i:'jack-honey', s:[['Botella',155000]]},
+  {n:"Jack Daniel's Manzana Verde", i:'jack-apple', s:[['Botella',155000]]},
   {n:'José Cuervo', i:'jose-cuervo', s:[['Media',70000],['Botella','agotado']]},
   {n:'Tequila Cuernavaca', i:'cuernavaca', s:[['Litro',110000]]},
   {n:'Jägermeister', i:'jager', s:[['Media',120000],['Botella',160000]]},
@@ -153,7 +154,7 @@ const LICORES = [
 ];
 
 const CERVEZAS = [
-  {n:'Águila Negra', i:'aguila-negra', s:[['Lata',4000],['Botella pequeña',5000],['Latón',6000],['Litro (Aguilón)',8000]]},
+  {n:'Águila Negra', i:'aguila-negra', s:[['Botella pequeña',5000],['Latón',6000],['Litro (Aguilón)',8000]]},
   {n:'Águila Light', i:'aguila-light', s:[['Botella pequeña',5000],['Latón',6000],['Litro',8000]]},
   {n:'Pilsen', i:'pilsen', s:[['Botella pequeña',5000],['Latón',6000],['Litro (Pilsenón)',8000]]},
   {n:'Club Colombia Dorada', i:'club-dorada', s:[['Botella pequeña',5500],['Latón',6000]]},
@@ -218,7 +219,7 @@ const SNACKS = [
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const head1 = '<div class="cols"><span>Precio</span></div>';
 const row = (n,v,sm,two) => `<div class="row" data-k="${esc((n+' '+(sm||'')).toLowerCase())}"><span class="n">${esc(n)}${sm?`<small>${esc(sm)}</small>`:''}</span><span class="p l">${cop(v)}</span></div>`;
-const boxes = (arr,two) => `<div class="grid">${arr.map(g=>`<div class="box${g.i?' wi':''}" data-k="${esc(g.n.toLowerCase())}">${g.i?`<img class="pi" src="img/productos/${g.i}.jpg?v=3" alt="${esc(g.n)}" loading="lazy" width="480" height="600">`:''}<div class="bi"><h3>${esc(g.n)}</h3>${head1}${g.s.map(([t,v])=>row(t,v)).join('')}</div></div>`).join('')}</div>`;
+const boxes = (arr,two) => `<div class="grid">${arr.map(g=>`<div class="box${g.i?' wi':''}" data-k="${esc(g.n.toLowerCase())}">${g.i?`<img class="pi" src="img/productos/${g.i}.jpg?v=4" alt="${esc(g.n)}" loading="lazy" width="480" height="600">`:''}<div class="bi"><h3>${esc(g.n)}</h3>${head1}${g.s.map(([t,v])=>row(t,v)).join('')}</div></div>`).join('')}</div>`;
 const list = (arr) => `<div class="box list">${head1}${arr.map(([n,v,sm])=>row(n,v,sm)).join('')}</div>`;
 const glass = '<svg viewBox="0 0 64 80" fill="none" stroke="#45e0ff" stroke-width="2.5" stroke-linejoin="round"><path d="M10 8h44l-6 64H16z"/><path d="M13 28h38"/><circle cx="50" cy="12" r="8"/></svg>';
 
